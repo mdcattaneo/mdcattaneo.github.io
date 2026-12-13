@@ -1,19 +1,28 @@
-# cattaneo
+# Matias D. Cattaneo
 
-Personal academic website for Prof. Matias D. Cattaneo (Princeton University), built with Jekyll and published through GitHub Pages.
+[Personal academic website](https://mdcattaneo.github.io/) of Prof. Matias D. Cattaneo, Princeton University. GitHub Pages builds the site with Jekyll.
 
-## Layout
+## Editing the site
 
-- Top-level HTML files define the main pages.
-- Shared markup lives in `_includes/` and `_layouts/`.
-- Navigation is configured in `_data/navigation.yml`.
-- Assets live in `assets/`; PDFs are organized under folders such as `papers/`, `books/`, and `cv/`.
+- Edit page content in the top-level HTML files. Their front matter defines the page title, body class, permalink and any redirects. Preserve existing URLs, including the redirect from `/publications/` to `/research/`.
+- `_layouts/default.html` assembles the shared templates in `_includes/`. The head uses `body_class` to look up section descriptions in `_data/page_descriptions.yml`. The homepage uses the description in `_config.yml`.
+- Edit navigation in `_data/navigation.yml`. The header and homepage contact block both read the `utility` list, so the CV and profile links stay in sync.
+- The menu switches layouts at 1090px. Keep the breakpoint in `assets/css/styles.css` and `assets/js/navigation.js` in sync.
+- Images and icons live in `assets/images/`. PDF directories include `papers/`, `books/`, `cv/` and `lok/`.
 
-## Local Development
+## Links
+
+Use `relative_url` for local paths, for example `{{ '/research/' | relative_url }}`. Site navigation and in-page links stay in the same tab. External links and all PDFs, including the CV, open in a new tab with `target="_blank" rel="noopener noreferrer"`.
+
+## Local development
+
+With Ruby and Bundler installed, run these commands from the repository root. A temporary destination keeps generated files outside the working tree.
 
 ```sh
-bundle exec jekyll build --trace
-bundle exec jekyll serve --config _config.yml,_config.local.yml
+bundle install
+preview_dir="$(mktemp -d)"
+bundle exec jekyll build --trace --destination "$preview_dir"
+bundle exec jekyll serve --config _config.yml,_config.local.yml --destination "$preview_dir"
 ```
 
-Use Jekyll helpers such as `{{ 'assets/images/example.jpg' | relative_url }}` for internal asset links.
+Preview the site at [localhost:4000](http://localhost:4000/). The local configuration overrides the production URL.
