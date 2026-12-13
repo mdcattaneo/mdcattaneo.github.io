@@ -1,17 +1,17 @@
 <img alt="Matias Cattaneo" height="1456" loading="eager" sizes="(min-width: 383px) 333px, calc(100vw - 50px)" src="{{ 'assets/images/cattaneo-pic1-1440w.jpg' | relative_url }}" srcset="{{ 'assets/images/cattaneo-pic1-750w.jpg' | relative_url }} 750w, {{ 'assets/images/cattaneo-pic1-1440w.jpg' | relative_url }} 1440w, {{ 'assets/images/cattaneo-pic1-2880w.jpg' | relative_url }} 1643w" width="1440"/>
 <h2>{{ site.title | escape }}</h2>
-<p>Professor, <a href="https://economics.princeton.edu/">Economics</a><br/>
-Associated Faculty, <a href="https://spia.princeton.edu">SPIA</a><br/>
-Associated Faculty, <a href="https://plas.princeton.edu">PLAS</a><br/>
+<p>Professor, <a href="https://economics.princeton.edu/" target="_blank" rel="noopener noreferrer">Economics</a><br/>
+Associated Faculty, <a href="https://spia.princeton.edu" target="_blank" rel="noopener noreferrer">SPIA</a><br/>
+Associated Faculty, <a href="https://plas.princeton.edu" target="_blank" rel="noopener noreferrer">PLAS</a><br/>
 </p>
 {% for item in site.data.navigation.utility %}
   {% if item.icon %}
-    <a href="{{ item.url | relative_url | escape }}">
+    <a href="{{ item.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer">
       <figure>
         <img alt="{{ item.title | escape }}" height="{{ item.height }}" loading="lazy" src="{{ item.icon | prepend: 'assets/images/' | relative_url | escape }}" width="{{ item.width }}"/>
       </figure>
     </a>
   {% else %}
-    <p><a class="cv-link" href="{{ item.url | relative_url | escape }}">{{ item.title | escape }}</a></p>
+    <p><a class="cv-link" href="{{ item.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a></p>
   {% endif %}
 {% endfor %}
