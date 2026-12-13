@@ -98,13 +98,9 @@ header h1 a:hover {
 
 header .main-menu a {
   border-bottom: 3px solid transparent;
-  transition: border-color 0.2s;
 }
 
-header .main-menu a:hover,
-header .main-menu a:focus,
-header .main-menu a.active {
-  color: #fff;
+header .main-menu a.active:not(:hover):not(:focus) {
   border-bottom-color: var(--princeton-orange);
 }
 
