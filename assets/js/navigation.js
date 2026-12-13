@@ -1,16 +1,19 @@
 (function () {
   var menuToggle = document.getElementById("menu-toggle");
   var navigation = document.getElementById("site-navigation");
+  var menuLinks = navigation && navigation.querySelector("nav");
   var closeButton = document.querySelector(".menu-close");
   var mobileLayout = window.matchMedia("(max-width: 1090px)");
+  var lastControl = null;
 
-  if (!menuToggle || !navigation || !closeButton) {
+  if (!menuToggle || !menuLinks || !closeButton || !mobileLayout.addEventListener) {
     return;
   }
 
   function setMenuOpen(isOpen, restoreFocus) {
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
+      menuLinks.scrollTop = 0;
       closeButton.focus();
     } else if (restoreFocus && mobileLayout.matches) {
       menuToggle.focus();
@@ -39,6 +42,7 @@
 
   document.addEventListener("click", function (event) {
     if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+      lastControl = null;
       setMenuOpen(false);
     }
   });
@@ -49,20 +53,31 @@
     }
   });
 
+  // A breakpoint can hide the focused link or button before the change event.
+  document.addEventListener("focusin", function (event) {
+    lastControl = event.target === menuToggle || navigation.contains(event.target) ? event.target : null;
+  });
+
   mobileLayout.addEventListener("change", function () {
     var focusedElement = document.activeElement;
+    if (focusedElement === document.body) {
+      focusedElement = lastControl;
+    }
     var restoreFocus = navigation.contains(focusedElement);
     setMenuOpen(false, restoreFocus);
     if (!mobileLayout.matches && (focusedElement === closeButton || focusedElement === menuToggle)) {
-      navigation.querySelector("a").focus();
+      menuLinks.querySelector("a").focus();
     }
   });
 
   window.addEventListener("pagehide", function () {
+    lastControl = null;
     setMenuOpen(false);
   });
 
   window.addEventListener("pageshow", function () {
     setMenuOpen(false);
   });
+
+  document.documentElement.classList.add("nav-ready");
 })();

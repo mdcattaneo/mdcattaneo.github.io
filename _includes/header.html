@@ -1,7 +1,9 @@
+{% assign current_path = page.url | strip_index %}
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header role="banner" id="header">
 <div class="container">
   <div class="site-title">
-  <h1><a href="{{ '/' | relative_url }}" title="Home" rel="home">{{ site.title }}</a></h1>
+  <h1><a href="{{ '/' | relative_url }}" title="Home" rel="home"{% if current_path == '/' %} aria-current="page"{% endif %}>{{ site.title | escape }}</a></h1>
   </div>
 
   <button type="button" id="menu-toggle" class="menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">&#9776;</button>
@@ -10,17 +12,16 @@
   <button type="button" class="menu-button menu-close" aria-label="Close navigation menu">&times;</button>
   <nav aria-label="site">
     <ul role="list" class="main-menu">
-    {% assign current_path = page.url | default: page.permalink %}
     {% for item in site.data.navigation.main %}
     <li>
-      <a href="{{ item.url | relative_url }}"{% if current_path == item.url or current_path == item.url | append: 'index.html' %} class="active"{% endif %}>{{ item.title }}</a>
+      <a href="{{ item.url | relative_url | escape }}"{% if current_path == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title | escape }}</a>
     </li>
     {% endfor %}
     </ul>
-    <ul class="utility-menu">
+    <ul role="list" class="utility-menu">
     {% for item in site.data.navigation.utility %}
     <li>
-      <a href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.title }}</a>
+      <a href="{{ item.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a>
     </li>
     {% endfor %}
     </ul>

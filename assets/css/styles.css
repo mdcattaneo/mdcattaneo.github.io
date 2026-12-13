@@ -14,7 +14,6 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: #333;
@@ -25,10 +24,10 @@ body {
   flex-direction: column; /* Stack header, main, footer vertically */
 }
 
-.container{
+.container {
   max-width: 1440px; /* Max width of content area */
   margin: 0 auto;
-  padding-inline: 25px; /* Horizontal padding for content area */ 
+  padding-inline: 25px;
 }
 
 /* ======================================== */
@@ -36,8 +35,6 @@ body {
 /* ======================================== */
 
 :root {
-  --layout-max-width: 1520px;
-  --layout-side-gutter: 20px;
   --princeton-orange: rgb(232, 119, 34);
   --princeton-blue: rgb(3, 42, 112);
 }
@@ -46,59 +43,59 @@ body {
 /* HEADER                                   */
 /* ======================================== */
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 1100;
+  transform: translateY(-150%);
+  padding: 8px 16px;
+  background: white;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
   background-color: #121212;
   color: #fff;
-  width: 100%;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-block: 5px;
 }
 
-header h1 { /* Site title */
-  font-family: Arial, sans-serif; /* Ensure consistent font on all screen sizes */
-  font-size: 32px;
-  font-weight: 700;
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-weight: 500;
   margin: 0;
-  padding: 25px 0 8px; /* Adjusted padding of site title for better alignment */
+  padding: 25px 0 8px;
 }
 
-header h1 a {
-  color: #fff;
-  text-decoration: none;
-}
-
-header h1 a:hover {
-  color: #fff;
-  text-decoration: none;
-}
-
-.menu-button {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font: inherit;
-}
-
-.menu-button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-/* Link styles (both mobile and desktop) */
 header a {
   color: #fff;
-  text-decoration: none;
   padding: 8px 0;
 }
 
 header a:hover,
 header a:focus {
   color: #ccc;
-  text-decoration: none;
 }
 
-/* Main menu active page and hover styling */
+header h1 a {
+  font-weight: inherit;
+}
+
+header h1 a:hover {
+  color: #fff;
+}
+
 header .main-menu a {
   border-bottom: 3px solid transparent;
   transition: border-color 0.2s;
@@ -107,193 +104,79 @@ header .main-menu a {
 header .main-menu a:hover,
 header .main-menu a:focus,
 header .main-menu a.active {
-  border-bottom-color: var(--princeton-orange);
   color: #fff;
+  border-bottom-color: var(--princeton-orange);
 }
 
-/* HEADER: Large display                    */
-@media (min-width: 1090.1px) {
-  header {
-    position: sticky;
-    top: 0;
-    left: 0;
-    z-index: 1030;
-  }
-
-  /* Hide mobile menu controls on desktop */
-  .menu-button {
-    display: none; /* Desktop uses horizontal navigation */
-  }
-
-  header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .navigation {
-    display: block; /* Always show on desktop */
-  }
-
-  /* Navigation children in column-reverse */
-  header nav {
-    display: flex;
-    flex-direction: column-reverse; /* Stack menus vertically, utility on top */
-    align-items: flex-end;
-  }
-
-  /* Add a small gap between the two stacked menus */
-  header .main-menu {
-    margin-top: 8px;
-  }
-
-  header ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px; /* Horizontal layout on desktop */
-  }
-  
-  .utility-menu {
-    margin-top: 5px;
-	font-size: 14px;
-  }
+.menu-button {
+  display: none;
 }
 
-/* HEADER: Small display settings           */
+header nav {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+
+header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+header .main-menu {
+  margin-top: 8px;
+}
+
+header .utility-menu {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+/* On smaller screens the links stay visible until the menu script is ready. */
 @media (max-width: 1090px) {
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 1030;
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  html:not(.nav-ready) header {
+    position: static;
+  }
+
+  html:not(.nav-ready) header .container {
+    display: block;
   }
 
   header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
     min-height: 48px;
-    position: relative;
   }
-  
-  /* Reduce padding title */
+
   header h1 {
-	padding: 0 0 0;
-	font-size: 24px;
-    padding-right: 56px;
-  }
-  
-  /* Button in top-right of header/menu */
-  .menu-button {
-    position: absolute;
-    top: 50%;
-    right: 25px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    color: #fff;
-    font-size: 32px;
-    font-weight: 300;
-    cursor: pointer;
-    user-select: none;
-    line-height: 1;
-    text-align: center;
+    padding: 0 56px 0 0;
+    font-size: 24px;
   }
 
-  .container > .menu-button {
-    position: fixed;
-    top: 8px;
-    right: 16px;
-    transform: none;
-    z-index: 1040;
-    font-size: 0;
-  }
-
-  .container > .menu-button::before {
-    content: "\2630";
-    font-size: 32px;
-    line-height: 1;
-  }
-
-  #menu-toggle[aria-expanded="true"] {
-    display: none;
-  }
-
-  .menu-button:hover {
-    color: #ccc; /* Hover effect for button */
-  }
-
-  /* Hide navigation by default on mobile */
-  .navigation {
-    display: none;
-    width: min(320px, calc(100vw - 32px));
-    position: fixed;
-    top: 64px;
-    right: 16px;
-    left: auto;
-    bottom: auto;
-    max-height: calc(100vh - 80px);
-    max-height: calc(100dvh - 80px);
-    background-color: #121212;
-    border: 1px solid #333;
-    border-radius: 0 0 6px 6px;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-    z-index: 9999;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    padding: 52px 18px 18px;
-    box-sizing: border-box;
-  }
-
-  .navigation > .menu-button {
-    top: 10px;
-    right: 10px;
-    transform: none;
-    width: 36px;
-    height: 36px;
-    z-index: 10000;
-    font-size: 0;
-  }
-
-  .navigation > .menu-button::before {
-    content: "\00d7";
-    font-size: 28px;
-    line-height: 1;
-  }
-
-  /* Show navigation when the menu button is expanded */
-  #menu-toggle[aria-expanded="true"] ~ .navigation {
-    display: block; /* Show overlay menu */
-  }
-
-  /* Vertical menu layout on mobile */
   header nav {
-    display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: stretch;
+    gap: 24px;
   }
 
   header ul {
-    list-style: none;
-    margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column; /* Vertical menu items */
-    gap: 0;
+    gap: 0 16px;
   }
 
-  header li {
-    border-bottom: 1px solid #333; /* Separator between items */
+  header .main-menu,
+  header .utility-menu {
+    margin-top: 0;
   }
 
-  header li:last-child {
-    border-bottom: none; /* Remove border from last item */
+  header .utility-menu {
+    font-size: 13px;
   }
 
   header a {
@@ -301,18 +184,96 @@ header .main-menu a.active {
     padding: 10px 0;
   }
 
-  /* Main menu first, then utility menu on mobile */
-  .main-menu {
-    order: 1; /* Main menu appears first */
+  .nav-ready .menu-button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font: inherit;
+    font-size: 0;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
   }
 
-  .utility-menu {
-    order: 2; /* Utility menu appears second */
-    margin-top: 4px;
-	font-size: 13px;
+  .nav-ready .menu-button:hover {
+    color: #ccc;
+  }
+
+  .menu-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  #menu-toggle {
+    position: fixed;
+    top: 8px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+
+  #menu-toggle::before {
+    content: "\2630";
+    font-size: 32px;
+  }
+
+  #menu-toggle[aria-expanded="true"],
+  .nav-ready .navigation {
+    display: none;
+  }
+
+  /* Only the link list scrolls, keeping the close button in view. */
+  .nav-ready #menu-toggle[aria-expanded="true"] ~ .navigation {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 64px;
+    right: 16px;
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    background-color: #121212;
+    border: 1px solid #333;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  .menu-close {
+    flex: 0 0 36px;
+    align-self: flex-end;
+    width: 36px;
+    margin: 10px 10px 6px 0;
+  }
+
+  .menu-close::before {
+    content: "\00d7";
+    font-size: 28px;
+  }
+
+  .nav-ready .navigation > nav {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 0 18px 18px;
+  }
+
+  .nav-ready header ul {
+    flex-shrink: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .nav-ready header li:not(:last-child) {
+    border-bottom: 1px solid #333;
   }
 }
-
 
 /* ======================================== */
 /* MAIN CONTENT                             */
@@ -322,10 +283,6 @@ main {
   width: 100%;
   padding-bottom: 32px;
   flex: 1; /* Grow to fill available space, pushing footer to bottom */
-}
-
-main a {
-  text-decoration: none;
 }
 
 body.home main .container {
@@ -342,7 +299,6 @@ body.home main .container > aside {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: Arial, sans-serif;
   font-weight: 700;
   line-height: 1.2;
   margin-top: 24px;
@@ -365,31 +321,6 @@ em {
   font-style: italic;
 }
 
-/* Visually hide the main h1 on content pages */
-main > h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Show h1 on homepage */
-body.home main > h1 {
-  position: static;
-  width: auto;
-  height: auto;
-  clip: auto;
-}
-
-article > h2:first-child {
-  margin-top: 0;
-}
-
 p {
   margin-bottom: 16px;
 }
@@ -397,23 +328,73 @@ p {
 /* Remove top margin from first paragraph in article */
 article > p:first-child {
   margin-top: 0;
-  padding-top: 0;
 }
 
 a {
   color: var(--princeton-blue);
   text-decoration: none;
-  font-family: Arial, sans-serif;
   font-weight: 500;
 }
 
+/* Text links and shortcuts on long pages */
+main p a:not(.cv-link),
+main li a,
+.section-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #8296b5;
+  text-underline-offset: 0.16em;
+}
+
+main a:hover,
+main a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.section-links a {
+  padding-block: 4px;
+}
+
+.jump-links {
+  margin-bottom: 16px;
+}
+
+.jump-links summary {
+  width: fit-content;
+  color: var(--princeton-blue);
+  cursor: pointer;
+}
+
+.jump-links .section-links {
+  margin-top: 4px;
+}
+
+.talks li[id^="year-"]:not(:first-child) {
+  margin-top: 2em;
+}
+
+main li:target,
+main h2:target {
+  background-color: #fff2e5;
+}
+
 /* MAIN CONTENT: Lists             */
-ol, ul {
+main ol, main ul {
   margin: 0 0 16px 0;
   padding-left: 32px;
 }
 
-li {
+main li {
   margin-bottom: 8px;
 }
 
@@ -440,21 +421,9 @@ aside {
 
 /* Headshot image */
 aside > img {
-  max-width: 100%; /* Allow image to scale down on small screens */
-  width: 100%; /* Make image fill container */
-  height: auto; /* Maintain aspect ratio */
-  margin: 0 auto; /* Center the constrained image */
-}
-
-@media (min-width: 333px) {
-  aside > img {
-    max-width: 333px; /* Limit headshot to 333px width on larger screens */
-  }
-}
-
-aside h2 {
-  margin-top: 24px;
-  font-size: 24px;
+  width: 100%;
+  max-width: 333px;
+  margin: 0 auto;
 }
 
 aside p {
@@ -469,25 +438,22 @@ aside figure {
 
 aside figure img {
   width: 30px;
-  height: auto;
 }
 
 /* CV Button in sidebar */
-aside a[href*="cv"] {
+aside .cv-link {
   display: inline-block;
   padding: 8px 24px;
   border: 2px solid var(--princeton-blue);
   color: var(--princeton-blue);
-  text-decoration: none;
   border-radius: 4px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-aside a[href*="cv"]:hover {
+aside .cv-link:hover {
   background-color: var(--princeton-blue);
   color: #fff;
-  text-decoration: none;
 }
 
 /* MAIN CONTENT: Small display              */
@@ -496,7 +462,6 @@ aside a[href*="cv"]:hover {
     flex-direction: column;
   }
 }
-
 
 /* ======================================== */
 /* FOOTER                                   */
@@ -527,8 +492,6 @@ footer .footer-logo {
 
 footer .footer-logo img {
   width: 100%;
-  height: auto;
-  display: block; /* Ensures logo is visible and responsive */
 }
 
 footer a {
@@ -543,9 +506,8 @@ footer p {
   margin: 8px 0;
 }
 
-
 /* ======================================== */
-/* FOOTER: Small display                    */
+/* FOOTER: Large display                    */
 /* ======================================== */
 @media (min-width: 700px) {
   /* Switch to centered row-wise footer */

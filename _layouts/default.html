@@ -5,10 +5,10 @@
   </head>
   <body {% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 {% include header.html %}
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <div class="container">
   {{ content }}
-</div>	
+</div>
 </main>
 {% include footer.html %}
     <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>

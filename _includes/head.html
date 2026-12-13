@@ -1,25 +1,31 @@
     {% assign page_title = page.title | default: site.title %}
-    {% assign meta_description = page.meta_description | default: site.description %}
+    {% unless page_title == site.title %}
+      {% assign page_title = page_title | append: ' | ' | append: site.title %}
+    {% endunless %}
+    {% assign meta_description = page.meta_description | default: site.data.page_descriptions[page.body_class] | default: site.description %}
     {% assign canonical_path = page.canonical | default: page.url %}
+    {% if canonical_path == '/index.html' %}
+      {% assign canonical_path = '/' %}
+    {% endif %}
     {% if canonical_path contains '://' %}
       {% assign canonical_url = canonical_path %}
     {% else %}
       {% assign canonical_url = canonical_path | absolute_url %}
     {% endif %}
     <meta charset="utf-8" />
-    <meta name="description" content="{{ meta_description }}" />
-    <link rel="canonical" href="{{ canonical_url }}" />
-    <meta property="og:site_name" content="{{ site.title }}" />
-    <meta property="og:title" content="{{ page_title }}" />
-    <meta property="og:description" content="{{ meta_description }}" />
-    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta name="description" content="{{ meta_description | escape }}" />
+    <link rel="canonical" href="{{ canonical_url | escape }}" />
+    <meta property="og:site_name" content="{{ site.title | escape }}" />
+    <meta property="og:title" content="{{ page_title | escape }}" />
+    <meta property="og:description" content="{{ meta_description | escape }}" />
+    <meta property="og:url" content="{{ canonical_url | escape }}" />
     <meta property="og:type" content="website" />
     <meta name="Generator" content="Jekyll" />
     <meta name="MobileOptimized" content="width" />
     <meta name="HandheldFriendly" content="true" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>{{ page_title }}</title>
-    <link rel="stylesheet" media="all" href="{{ '/assets/css/styles.css' | prepend: site.baseurl }}" />
+    <title>{{ page_title | escape }}</title>
+    <link rel="stylesheet" media="all" href="{{ '/assets/css/styles.css' | relative_url }}" />
 
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="134x134" href="{{ '/assets/images/favicon.png' | relative_url }}">
