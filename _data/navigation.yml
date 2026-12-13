@@ -23,6 +23,9 @@ utility:
   - title: GitHub
     url: https://github.com/mdcattaneo
     external: true
+  - title: ORCID
+    url: https://orcid.org/0000-0003-0493-7506
+    external: true
   - title: LinkedIn
     url: https://www.linkedin.com/in/matias-d-cattaneo
     external: true
