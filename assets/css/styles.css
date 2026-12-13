@@ -336,58 +336,6 @@ a {
   font-weight: 500;
 }
 
-/* Text links and shortcuts on long pages */
-main p a:not(.cv-link),
-main li a,
-.section-links a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: #8296b5;
-  text-underline-offset: 0.16em;
-}
-
-main a:hover,
-main a:focus-visible {
-  text-decoration-color: currentColor;
-}
-
-.section-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-  margin-top: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #ddd;
-  font-size: 15px;
-}
-
-.section-links a {
-  padding-block: 4px;
-}
-
-.jump-links {
-  margin-bottom: 16px;
-}
-
-.jump-links summary {
-  width: fit-content;
-  color: var(--princeton-blue);
-  cursor: pointer;
-}
-
-.jump-links .section-links {
-  margin-top: 4px;
-}
-
-.talks li[id^="year-"]:not(:first-child) {
-  margin-top: 2em;
-}
-
-main li:target,
-main h2:target {
-  background-color: #fff2e5;
-}
-
 /* MAIN CONTENT: Lists             */
 main ol, main ul {
   margin: 0 0 16px 0;
