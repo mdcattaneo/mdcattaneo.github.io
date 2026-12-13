@@ -239,12 +239,14 @@ header .main-menu a.active {
     left: auto;
     bottom: auto;
     max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
     background-color: #121212;
     border: 1px solid #333;
     border-radius: 0 0 6px 6px;
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
     z-index: 9999;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     padding: 52px 18px 18px;
     box-sizing: border-box;
   }
